@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Samiksha ❤️</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:#000;
+color:white;
+text-align:center;
+overflow-x:hidden;
+}
+
+.page{
+display:none;
+height:100vh;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+padding:20px;
+}
+
+.active{
+display:flex;
+}
+
+button{
+padding:12px 25px;
+border:none;
+border-radius:30px;
+font-size:18px;
+cursor:pointer;
+margin-top:20px;
+background:#ff2e63;
+color:white;
+}
+
+img{
+max-width:260px;
+border-radius:20px;
+margin-top:20px;
+box-shadow:0 0 20px pink;
+}
+
+h1{
+font-size:34px;
+}
+
+p{
+font-size:20px;
+max-width:500px;
+}
+
+.hearts{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+pointer-events:none;
+}
+
+.heart{
+position:absolute;
+animation:fall 5s linear infinite;
+}
+
+@keyframes fall{
+0%{transform:translateY(-10vh);opacity:1;}
+100%{transform:translateY(110vh);opacity:0;}
+}
+
+/* Cake */
+
+.cake{
+font-size:120px;
+position:relative;
+}
+
+.flame{
+position:absolute;
+top:10px;
+left:50%;
+transform:translateX(-50%);
+font-size:30px;
+}
+
+.hidden{
+display:none;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="hearts" id="hearts"></div>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+<h1>Hey Samiksha ❤️</h1>
+<p>This is something special made just for you.</p>
+<button onclick="nextPage(2)">Tap To Continue</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+<h1>Guess Something 🤔</h1>
+<p>This surprise is for someone very special… who?</p>
+
+<button onclick="nextPage(3)">Me 😌</button>
+<button onclick="alert('Wrong answer 😜 Try again')">Someone Else</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="page3">
+<h1>Beautiful ❤️</h1>
+
+<img src="photo1.jpg">
+
+<p>Your smile makes my world brighter.</p>
+
+<button onclick="nextPage(4)">Next</button>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page" id="page4">
+<h1>My Favorite Person</h1>
+
+<img src="photo2.jpg">
+
+<p>Out of billions of people… my heart chose you.</p>
+
+<button onclick="nextPage(5)">Next</button>
+</div>
+
+<!-- PAGE 5 -->
+<div class="page" id="page5">
+<h1>Special</h1>
+
+<img src="photo3.jpg">
+
+<p>You are the most special person to me.</p>
+
+<button onclick="nextPage(6)">Next</button>
+</div>
+
+<!-- PAGE 6 COUNTDOWN -->
+<div class="page" id="page6">
+<h1 id="countdown">3</h1>
+<p>Something magical is coming...</p>
+</div>
+
+<!-- PAGE 7 BIRTHDAY -->
+<div class="page" id="page7">
+
+<h1>🎉 Happy Birthday Samiksha 🎂</h1>
+
+<div class="cake">
+🎂
+<div class="flame" id="flame">🔥</div>
+</div>
+
+<p>Make a wish and blow the candle</p>
+
+<button onclick="blowCandle()">Blow Candle</button>
+
+</div>
+
+<!-- PAGE 8 FINAL -->
+<div class="page" id="page8">
+
+<h1>I Love You Samiksha ❤️</h1>
+
+<p>
+No matter where life takes us...  
+I just want you in my life.
+</p>
+
+<button onclick="explodeHearts()">YES ❤️</button>
+
+</div>
+
+<script>
+
+function nextPage(page){
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"))
+document.getElementById("page"+page).classList.add("active")
+
+if(page==6){
+startCountdown()
+}
+}
+
+function startCountdown(){
+let num=3
+let el=document.getElementById("countdown")
+
+let interval=setInterval(()=>{
+num--
+el.innerText=num
+
+if(num==0){
+clearInterval(interval)
+nextPage(7)
+}
+},1000)
+}
+
+function blowCandle(){
+document.getElementById("flame").classList.add("hidden")
+
+setTimeout(()=>{
+nextPage(8)
+},2000)
+}
+
+function createHeart(){
+let heart=document.createElement("div")
+heart.className="heart"
+heart.innerHTML="❤️"
+heart.style.left=Math.random()*100+"%"
+heart.style.fontSize=(Math.random()*25+15)+"px"
+
+document.getElementById("hearts").appendChild(heart)
+
+setTimeout(()=>{
+heart.remove()
+},5000)
+}
+
+setInterval(createHeart,300)
+
+function explodeHearts(){
+alert("Samiksha ❤️ You mean everything to me!")
+}
+
+</script>
+
+</body>
+</html>
