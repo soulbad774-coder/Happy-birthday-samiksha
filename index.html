@@ -1,40 +1,371 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>For Samiksha ❤️</title>
 
 <style>
 
 body{
 margin:0;
-font-family:Arial;
-background:#000;
+font-family:Segoe UI;
 color:white;
 text-align:center;
-overflow-x:hidden;
+overflow:hidden;
+background:linear-gradient(#0f2027,#203a43,#2c5364);
+height:100vh;
 }
+
+/* pages */
 
 .page{
 display:none;
-height:100vh;
-justify-content:center;
-align-items:center;
-flex-direction:column;
-padding:20px;
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+width:90%;
+max-width:600px;
+padding:35px;
+
+background:rgba(255,255,255,0.08);
+backdrop-filter:blur(15px);
+border-radius:20px;
+
+box-shadow:0 0 40px rgba(255,0,100,.4);
 }
 
-.active{
-display:flex;
-}
+.active{display:block;}
 
 button{
+margin-top:25px;
 padding:12px 25px;
 border:none;
 border-radius:30px;
-font-size:18px;
+background:linear-gradient(45deg,#ff2e63,#ff8bd7);
+color:white;
+font-size:17px;
 cursor:pointer;
+}
+
+/* photos */
+
+img{
+width:250px;
+border-radius:20px;
+margin-top:20px;
+box-shadow:0 15px 30px rgba(0,0,0,.6);
+transition:.5s;
+}
+
+img:hover{
+transform:rotateY(15deg) scale(1.05);
+}
+
+/* shooting stars */
+
+.star{
+position:absolute;
+width:3px;
+height:80px;
+background:white;
+opacity:.7;
+transform:rotate(45deg);
+animation:shoot 4s linear infinite;
+}
+
+@keyframes shoot{
+0%{top:-100px;left:-100px}
+100%{top:120%;left:120%}
+}
+
+/* hearts */
+
+.heart{
+position:absolute;
+animation:fall 6s linear infinite;
+}
+
+@keyframes fall{
+0%{transform:translateY(-10vh)}
+100%{transform:translateY(110vh)}
+}
+
+/* rose petals */
+
+.petal{
+position:absolute;
+font-size:22px;
+animation:petal 7s linear infinite;
+}
+
+@keyframes petal{
+0%{transform:translateY(-10vh) rotate(0)}
+100%{transform:translateY(110vh) rotate(360deg)}
+}
+
+/* cake */
+
+.cake{
+font-size:110px;
+position:relative;
+}
+
+.flame{
+position:absolute;
+top:10px;
+left:50%;
+transform:translateX(-50%);
+}
+
+.hidden{display:none}
+
+</style>
+</head>
+
+<body>
+
+<!-- shooting stars -->
+<div class="star" style="animation-delay:0s"></div>
+<div class="star" style="animation-delay:2s"></div>
+<div class="star" style="animation-delay:4s"></div>
+
+<!-- PAGE 1 -->
+
+<div class="page active" id="p1">
+
+<h1>Hey Samiksha ❤️</h1>
+
+<p id="type1"></p>
+
+<button onclick="nextPage(2)">Continue</button>
+
+</div>
+
+<!-- PAGE 2 -->
+
+<div class="page" id="p2">
+
+<p id="type2"></p>
+
+<button onclick="nextPage(3)">Next</button>
+
+</div>
+
+<!-- PHOTO 1 -->
+
+<div class="page" id="p3">
+
+<h2>Your Beautiful Smile</h2>
+
+<img src="photo1.jpg">
+
+<button onclick="nextPage(4)">Next</button>
+
+</div>
+
+<!-- PAGE -->
+
+<div class="page" id="p4">
+
+<p id="type3"></p>
+
+<button onclick="nextPage(5)">Next</button>
+
+</div>
+
+<!-- PHOTO 2 -->
+
+<div class="page" id="p5">
+
+<h2>Someone Special</h2>
+
+<img src="photo2.jpg">
+
+<button onclick="nextPage(6)">Next</button>
+
+</div>
+
+<!-- PAGE -->
+
+<div class="page" id="p6">
+
+<p id="type4"></p>
+
+<button onclick="nextPage(7)">Next</button>
+
+</div>
+
+<!-- PHOTO 3 -->
+
+<div class="page" id="p7">
+
+<h2>Simply Beautiful</h2>
+
+<img src="photo3.jpg">
+
+<button onclick="nextPage(8)">Next</button>
+
+</div>
+
+<!-- COUNTDOWN -->
+
+<div class="page" id="p8">
+
+<h1 id="count">3</h1>
+
+<p>Something magical is about to happen...</p>
+
+</div>
+
+<!-- BIRTHDAY -->
+
+<div class="page" id="p9">
+
+<h1>🎉 Happy Birthday Samiksha 🎂</h1>
+
+<div class="cake">
+🎂
+<div class="flame" id="flame">🔥</div>
+</div>
+
+<p>Make a wish and blow the candle</p>
+
+<button onclick="blow()">Blow Candle</button>
+
+</div>
+
+<!-- FINAL -->
+
+<div class="page" id="p10">
+
+<h1>I Love You Samiksha ❤️</h1>
+
+<p>
+May your life always be filled with happiness, dreams and beautiful moments.
+You deserve a world full of smiles.
+Today I just wanted to remind you how special you are.
+</p>
+
+</div>
+
+<script>
+
+/* page switching */
+
+function nextPage(n){
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"))
+document.getElementById("p"+n).classList.add("active")
+
+if(n==8) countdown()
+}
+
+/* countdown */
+
+function countdown(){
+
+let n=3
+let el=document.getElementById("count")
+
+let i=setInterval(()=>{
+
+n--
+el.innerText=n
+
+if(n==0){
+clearInterval(i)
+nextPage(9)
+}
+
+},1000)
+
+}
+
+/* blow candle */
+
+function blow(){
+
+document.getElementById("flame").classList.add("hidden")
+
+setTimeout(()=>{
+nextPage(10)
+},2000)
+
+}
+
+/* hearts */
+
+setInterval(()=>{
+
+let h=document.createElement("div")
+h.className="heart"
+h.innerHTML="❤️"
+h.style.left=Math.random()*100+"%"
+h.style.fontSize=(Math.random()*25+15)+"px"
+
+document.body.appendChild(h)
+
+setTimeout(()=>h.remove(),6000)
+
+},500)
+
+/* rose petals */
+
+setInterval(()=>{
+
+let p=document.createElement("div")
+p.className="petal"
+p.innerHTML="🌹"
+p.style.left=Math.random()*100+"%"
+
+document.body.appendChild(p)
+
+setTimeout(()=>p.remove(),7000)
+
+},900)
+
+/* typewriter */
+
+function typeWriter(text,id,speed=40){
+
+let i=0
+
+function typing(){
+if(i<text.length){
+document.getElementById(id).innerHTML+=text.charAt(i)
+i++
+setTimeout(typing,speed)
+}
+}
+
+typing()
+
+}
+
+typeWriter(
+"Sometimes life surprises us in beautiful ways. Out of billions of people somehow our paths crossed.",
+"type1"
+)
+
+typeWriter(
+"You are not just another person in this world. You are someone who makes everything brighter.",
+"type2"
+)
+
+typeWriter(
+"Every time I see you smile it feels like the world becomes lighter and happier.",
+"type3"
+)
+
+typeWriter(
+"You deserve all the happiness in the world Samiksha.",
+"type4"
+)
+
+</script>
+
+</body>
+</html>cursor:pointer;
 margin-top:20px;
 background:#ff2e63;
 color:white;
